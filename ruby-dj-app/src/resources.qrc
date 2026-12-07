@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/">
+        <file>Main.qml</file>
+        <file>DjButton.qml</file>
+        <file>VisualizerPane.qml</file>
+        <file>assets/ruby-dj-face.png</file>
+    </qresource>
+</RCC>

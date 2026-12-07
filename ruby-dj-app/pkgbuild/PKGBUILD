@@ -1,0 +1,32 @@
+pkgname=ruby-dj
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Controls for the DJ Ruby local radio host"
+arch=('x86_64')
+license=('MIT')
+depends=('qt6-base' 'qt6-declarative')
+makedepends=('base-devel' 'qt6-base' 'qt6-declarative')
+source=()
+sha256sums=()
+
+build() {
+    local app_root="$startdir/.."
+    local build_dir="$app_root/build-pkg"
+
+    mkdir -p "$build_dir"
+    cd "$build_dir"
+    qmake6 "$app_root/ruby-dj.pro"
+    make
+}
+
+package() {
+    local app_root="$startdir/.."
+    local build_dir="$app_root/build-pkg"
+    local pkgbuild="$app_root/pkgbuild"
+
+    install -Dm755 "$build_dir/ruby-dj" "$pkgdir/usr/bin/ruby-dj"
+    install -Dm644 "$pkgbuild/ruby-dj.desktop" "$pkgdir/usr/share/applications/ruby-dj.desktop"
+    install -Dm644 "$pkgbuild/ruby-dj.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/ruby-dj.png"
+    install -Dm644 "$app_root/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$app_root/DISCLAIMER" "$pkgdir/usr/share/doc/$pkgname/DISCLAIMER"
+}
